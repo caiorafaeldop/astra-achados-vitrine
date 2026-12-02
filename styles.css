@@ -1,21 +1,28 @@
 :root {
   --bg: #FFFFFF;
-  --bg-subtle: #FAFAFA;
-  --surface-input: #EFEFEF;
-  --border: #DBDBDB;
-  --border-light: #EFEFEF;
+  --bg-blush: #FFF8FB;
+  --surface-input: #F6F1F5;
+  --border: #F0E4EC;
+  --border-soft: #F6EEF3;
 
-  --text: #0F1419;
-  --text-secondary: #737373;
-  --text-muted: #8E8E8E;
+  --text: #1F1624;
+  --text-secondary: #6E5F74;
+  --text-muted: #98899E;
 
-  --ig-blue: #0095F6;
-  --ig-blue-hover: #1877F2;
+  --rose: #F43F7A;
+  --peach: #FF8A4C;
+  --lavender: #9B6BFF;
+  --gold: #F59E0B;
   --shopee: #EE4D2D;
   --ml-bg: #FFF3B0;
   --ml-ink: #2D2600;
 
-  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --grad-brand: linear-gradient(135deg, #FF4D8D 0%, #FF8A4C 58%, #FBBF24 100%);
+  --grad-cta: linear-gradient(135deg, #F43F7A 0%, #FF7849 100%);
+  --grad-ring: linear-gradient(45deg, #FDE047 0%, #FB923C 28%, #F43F7A 62%, #A855F7 100%);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
 }
 
 *,
@@ -27,7 +34,7 @@
 html {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-system);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -36,7 +43,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--bg);
+  background: linear-gradient(180deg, #FFF7FB 0%, #FFFFFF 280px, #FFFFFF 100%);
   color: var(--text);
   overflow-x: hidden;
 }
@@ -52,84 +59,119 @@ body.modal-open {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: transparent;
 }
 
-/* Top Bar — identical feel to Instagram mobile profile header */
+/* Custom Branded Top Bar — unmistakable Astra Achados boutique feel */
 .ig-topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-light);
+  background: rgba(255, 250, 253, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .ig-topbar-inner {
-  height: 48px;
+  height: 52px;
   padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.ig-username-wrap {
+.brand-wordmark {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
-.ig-username {
-  font-size: 1.12rem;
+.brand-sparkle {
+  font-size: 0.95rem;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-script {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  background: linear-gradient(120deg, #2A1633 0%, #C8256A 58%, #F97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-script em {
+  font-style: italic;
+}
+
+.brand-official-pill {
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.ig-verified {
-  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #C8256A;
+  background: #FFEAF2;
+  border: 1px solid #FFD1E3;
 }
 
 .ig-top-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
 
 .ig-icon-btn {
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
+  color: #4A3554;
+  background: #FFF0F6;
+  border: 1px solid #FADCE9;
   text-decoration: none;
-  padding: 4px;
-  border-radius: 8px;
-  transition: opacity 0.15s ease;
+  border-radius: 50%;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .ig-icon-btn:hover {
-  opacity: 0.65;
+  background: #FFE2EE;
+  color: var(--rose);
+  transform: translateY(-1px);
 }
 
-/* Profile Header */
+/* Profile Header — soft luminous glow */
 .ig-profile {
-  padding: 14px 16px 8px;
+  padding: 16px 16px 10px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 118, 168, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(255, 178, 92, 0.14) 0%, transparent 42%);
 }
 
 .ig-profile-row {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .ig-avatar-ring {
+  position: relative;
   flex-shrink: 0;
-  width: 80px;
-  height: 80px;
+  width: 82px;
+  height: 82px;
   padding: 3px;
   border-radius: 50%;
-  background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 28%, #D62976 58%, #962FBF 82%, #4F5BD5 100%);
+  background: var(--grad-ring);
+  box-shadow: 0 6px 20px rgba(244, 63, 122, 0.22);
 }
 
 .ig-avatar {
@@ -138,8 +180,25 @@ body.modal-open {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 2.5px solid #FFFFFF;
+  border: 3px solid #FFFFFF;
   background: #0B0F1A;
+}
+
+.avatar-sparkle {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(244, 63, 122, 0.35);
 }
 
 .ig-stats {
@@ -159,48 +218,66 @@ body.modal-open {
 
 .ig-stat strong {
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text);
 }
 
 .ig-stat span {
-  font-size: 0.78rem;
-  color: var(--text);
-  font-weight: 400;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 /* Bio */
 .ig-bio {
-  margin-top: 12px;
+  margin-top: 13px;
+}
+
+.ig-name-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
 .ig-display-name {
   margin: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 800;
   color: var(--text);
-  line-height: 1.3;
+  line-height: 1.25;
+}
+
+.ig-verified {
+  flex-shrink: 0;
+}
+
+.ig-handle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #B4497B;
 }
 
 .ig-category-label {
-  margin: 1px 0 3px;
-  font-size: 0.82rem;
+  margin: 3px 0 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--text-secondary);
   line-height: 1.3;
 }
 
 .ig-bio-text {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text);
-  line-height: 1.38;
+  line-height: 1.42;
 }
 
-/* Story Highlights Category Filter */
+/* Colorful Pastel Story Highlights Filters */
 .ig-highlights {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 15px;
   margin-top: 16px;
   padding-bottom: 4px;
   overflow-x: auto;
@@ -217,73 +294,89 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
   font-family: inherit;
-  width: 66px;
+  width: 68px;
 }
 
 .ig-hl-ring {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  padding: 2px;
-  background: var(--border);
+  padding: 2.5px;
+  background: #EADCE6;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, background 0.18s ease;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .ig-highlight.active .ig-hl-ring {
-  background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 30%, #D62976 65%, #962FBF 100%);
+  background: var(--grad-ring);
+  box-shadow: 0 4px 14px rgba(244, 63, 122, 0.24);
 }
 
 .ig-highlight:active .ig-hl-ring {
-  transform: scale(0.94);
+  transform: scale(0.93);
 }
 
 .ig-hl-circle {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--bg-subtle);
   border: 2.5px solid #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
 }
 
-.ig-highlight.active .ig-hl-circle {
-  background: #FFFFFF;
-  color: var(--text);
+/* Soft pastel tint per category */
+.hl-all .ig-hl-circle {
+  background: linear-gradient(135deg, #FFF0F6 0%, #FFE6F0 100%);
+  color: #E11D6C;
+}
+
+.hl-tech .ig-hl-circle {
+  background: linear-gradient(135deg, #F3EEFF 0%, #E9DFFF 100%);
+  color: #7C3AED;
+}
+
+.hl-home .ig-hl-circle {
+  background: linear-gradient(135deg, #FFF3E8 0%, #FFE4CC 100%);
+  color: #EA580C;
+}
+
+.hl-star .ig-hl-circle {
+  background: linear-gradient(135deg, #FEF9DC 0%, #FDEFB2 100%);
+  color: #D97706;
 }
 
 .ig-hl-label {
   font-size: 0.72rem;
-  font-weight: 400;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 68px;
+  max-width: 70px;
 }
 
 .ig-highlight.active .ig-hl-label {
   font-weight: 700;
+  color: var(--text);
 }
 
-/* Search Bar (Instagram Explore Style) */
+/* Search Bar */
 .ig-search-bar {
   position: sticky;
-  top: 48px;
+  top: 52px;
   z-index: 25;
   padding: 8px 16px 10px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -296,22 +389,23 @@ body.modal-open {
 
 .ig-search-icon {
   position: absolute;
-  left: 12px;
-  color: var(--text-muted);
+  left: 13px;
+  color: #B4497B;
   pointer-events: none;
 }
 
 #searchInput {
   width: 100%;
-  height: 38px;
-  padding: 0 36px 0 36px;
-  border-radius: 10px;
-  border: none;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  border-radius: 12px;
+  border: 1px solid #F2E2EC;
   background: var(--surface-input);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 
 #searchInput::placeholder {
@@ -319,7 +413,9 @@ body.modal-open {
 }
 
 #searchInput:focus {
-  background: #E8E8E8;
+  background: #FFFFFF;
+  border-color: #F472B6;
+  box-shadow: 0 0 0 3px rgba(244, 63, 122, 0.1);
 }
 
 #searchInput::-webkit-search-cancel-button {
@@ -329,12 +425,12 @@ body.modal-open {
 
 .ig-clear-btn {
   position: absolute;
-  right: 9px;
+  right: 10px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
   border: none;
-  background: #B0B0B0;
+  background: #D8B4CA;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -352,8 +448,9 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: #FFFFFF;
 }
 
 .ig-feed-tab-active {
@@ -361,33 +458,40 @@ body.modal-open {
   align-items: center;
   gap: 6px;
   height: 40px;
-  padding: 0 20px;
+  padding: 0 22px;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text);
-  border-bottom: 1.5px solid var(--text);
+  font-weight: 700;
+  color: #C8256A;
+  border-bottom: 2px solid #F43F7A;
 }
 
-/* 3x3 Instagram Photo Grid (edge-to-edge on mobile) */
+/* 3x3 Visual Grid (soft rounded boutique tiles on mobile) */
 .ig-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2px;
+  gap: 4px;
+  padding: 4px;
   background: #FFFFFF;
 }
 
 .ig-tile {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #F2F2F2;
+  background: #F9F3F7;
+  border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  border: none;
+  border: 1px solid rgba(244, 63, 122, 0.08);
   padding: 0;
   display: block;
   width: 100%;
   text-align: left;
   font-family: inherit;
+  transition: transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.ig-tile:active {
+  transform: scale(0.97);
 }
 
 .ig-tile-img {
@@ -395,40 +499,41 @@ body.modal-open {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s ease;
 }
 
 .ig-tile:hover .ig-tile-img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
-/* Clean #01 Number Pill */
+/* Bright Boutique Number Pill (#01, #02...) */
 .ig-tile-num {
   position: absolute;
   top: 6px;
   left: 6px;
   z-index: 2;
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-size: 0.72rem;
-  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-  color: #FFFFFF;
-  background: rgba(15, 20, 25, 0.72);
+  line-height: 1.25;
+  color: #26142B;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
-/* Subtle bottom overlay with price + short title so user knows immediately what each photo is */
+/* Bottom overlay with crisp price + short name */
 .ig-tile-overlay {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 2;
-  padding: 20px 6px 6px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.32) 55%, transparent 100%);
+  padding: 22px 6px 6px;
+  background: linear-gradient(to top, rgba(24, 12, 28, 0.8) 0%, rgba(24, 12, 28, 0.3) 58%, transparent 100%);
   color: #FFFFFF;
   pointer-events: none;
 }
@@ -436,18 +541,18 @@ body.modal-open {
 .ig-tile-price {
   display: block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.15;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .ig-tile-name {
   display: block;
   margin-top: 1px;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 500;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -455,7 +560,7 @@ body.modal-open {
 
 /* Skeleton Tiles */
 .skeleton-tile {
-  background: linear-gradient(90deg, #EFEFEF 25%, #F8F8F8 50%, #EFEFEF 75%);
+  background: linear-gradient(90deg, #F6EEF3 25%, #FFF8FB 50%, #F6EEF3 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite linear;
   cursor: default;
@@ -486,42 +591,45 @@ body.modal-open {
 }
 
 .ig-reset-btn {
-  height: 36px;
-  padding: 0 18px;
-  border-radius: 8px;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
   border: none;
-  background: var(--ig-blue);
+  background: var(--grad-cta);
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
-}
-
-.ig-reset-btn:hover {
-  background: var(--ig-blue-hover);
+  box-shadow: 0 6px 16px rgba(244, 63, 122, 0.25);
 }
 
 /* Footer */
 .ig-footer {
   margin-top: auto;
-  padding: 26px 16px 32px;
+  padding: 26px 16px 34px;
   text-align: center;
   font-size: 0.74rem;
   color: var(--text-muted);
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-soft);
+}
+
+.ig-footer strong {
+  color: #C8256A;
 }
 
 .ig-footer p {
   margin: 3px 0;
 }
 
-/* Instagram Post / Bottom Sheet Modal */
+/* Product Post Bottom Sheet / Modal */
 .ig-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.56);
+  background: rgba(24, 12, 28, 0.54);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -538,25 +646,25 @@ body.modal-open {
   max-height: 92dvh;
   overflow-y: auto;
   background: #FFFFFF;
-  border-radius: 18px 18px 0 0;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.22);
-  animation: slideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -12px 44px rgba(31, 22, 36, 0.24);
+  animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ig-modal-handle {
-  width: 36px;
+  width: 38px;
   height: 4px;
   border-radius: 999px;
-  background: #D4D4D4;
-  margin: 8px auto 4px;
+  background: #E8D5E2;
+  margin: 9px auto 4px;
 }
 
 .ig-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 14px 10px;
-  border-bottom: 1px solid var(--border-light);
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .ig-modal-author {
@@ -566,25 +674,26 @@ body.modal-open {
 }
 
 .ig-modal-avatar {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
+  border: 1.5px solid #F43F7A;
 }
 
 .ig-modal-user {
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
   color: var(--text);
 }
 
 .ig-modal-num {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--surface-input);
-  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFEAF2;
+  color: #C8256A;
 }
 
 .ig-modal-close {
@@ -592,7 +701,7 @@ body.modal-open {
   height: 32px;
   border-radius: 50%;
   border: none;
-  background: transparent;
+  background: #F8F1F6;
   color: var(--text);
   display: inline-flex;
   align-items: center;
@@ -601,13 +710,13 @@ body.modal-open {
 }
 
 .ig-modal-close:hover {
-  background: var(--surface-input);
+  background: #F0E1EC;
 }
 
 .ig-modal-media {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #F5F5F5;
+  background: #FAF5F8;
   overflow: hidden;
 }
 
@@ -619,7 +728,7 @@ body.modal-open {
 }
 
 .ig-modal-body {
-  padding: 14px 16px 22px;
+  padding: 15px 18px 24px;
 }
 
 .ig-modal-meta-row {
@@ -631,7 +740,7 @@ body.modal-open {
 }
 
 .ig-modal-price {
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--text);
   letter-spacing: -0.02em;
@@ -640,21 +749,23 @@ body.modal-open {
 .ig-modal-store {
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: #FFF0EC;
   color: var(--shopee);
+  border: 1px solid #FFD8CE;
 }
 
 .ig-modal-store.store-ml {
   background: var(--ml-bg);
   color: var(--ml-ink);
+  border-color: #FDE68A;
 }
 
 .ig-modal-title {
   margin: 0 0 4px;
-  font-size: 0.96rem;
-  font-weight: 600;
+  font-size: 0.98rem;
+  font-weight: 700;
   line-height: 1.38;
   color: var(--text);
 }
@@ -669,19 +780,22 @@ body.modal-open {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   width: 100%;
-  height: 46px;
-  border-radius: 10px;
-  background: var(--ig-blue);
+  height: 48px;
+  border-radius: 13px;
+  background: var(--grad-cta);
   color: #FFFFFF;
   text-decoration: none;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  transition: background 0.15s ease, transform 0.12s ease;
+  box-shadow: 0 8px 22px rgba(244, 63, 122, 0.28);
+  transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 
 .ig-modal-cta:hover {
-  background: var(--ig-blue-hover);
+  filter: brightness(1.04);
+  box-shadow: 0 10px 26px rgba(244, 63, 122, 0.36);
 }
 
 .ig-modal-cta:active {
@@ -689,21 +803,22 @@ body.modal-open {
 }
 
 .ig-modal-secondary {
-  margin-top: 8px;
+  margin-top: 9px;
   width: 100%;
-  height: 38px;
-  border-radius: 10px;
-  border: none;
-  background: var(--surface-input);
-  color: var(--text);
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #F3DCE8;
+  background: #FFF5FA;
+  color: #B42362;
   font-family: inherit;
   font-size: 0.83rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .ig-modal-secondary:hover {
-  background: #E4E4E4;
+  background: #FFEAF4;
 }
 
 @keyframes fadeIn {
@@ -712,14 +827,14 @@ body.modal-open {
 }
 
 @keyframes slideUp {
-  from { transform: translateY(24px); opacity: 0.6; }
+  from { transform: translateY(26px); opacity: 0.6; }
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* Desktop / Tablet polish */
+/* Tablet & Desktop */
 @media (min-width: 640px) {
   .ig-profile {
-    padding: 22px 24px 12px;
+    padding: 24px 24px 14px;
   }
 
   .ig-avatar-ring {
@@ -732,16 +847,16 @@ body.modal-open {
   }
 
   .ig-grid {
-    gap: 6px;
-    padding: 6px 0;
+    gap: 10px;
+    padding: 12px 16px;
   }
 
   .ig-tile {
-    border-radius: 4px;
+    border-radius: 12px;
   }
 
   .ig-tile-price {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
   }
 
   .ig-tile-name {
@@ -754,7 +869,7 @@ body.modal-open {
   }
 
   .ig-modal-sheet {
-    border-radius: 16px;
+    border-radius: 20px;
   }
 
   .ig-modal-handle {

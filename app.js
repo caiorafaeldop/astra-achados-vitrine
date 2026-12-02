@@ -87,7 +87,7 @@
     els.modalCategory.textContent = `${produto.categoria || 'Achado'} • Produto ${numLabel}`;
     els.modalOfferLink.href = produto.linkAfiliado;
     els.modalOfferLink.textContent = `Ver oferta na ${loja} →`;
-    els.copyProductLinkBtn.textContent = 'Copiar link deste achado';
+    els.copyProductLinkBtn.textContent = 'Enviar link deste achadinho ✦';
 
     els.modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -237,15 +237,30 @@
       if (!state.activeProduct) return;
       const num = String(state.activeProduct.numero).padStart(2, '0');
       const shareUrl = `${window.location.origin}${window.location.pathname}?q=${num}`;
+      const shareText = `Olha esse achadinho #${num} na Astra Achados: ${state.activeProduct.titulo} (${state.activeProduct.preco})`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Astra Achados #${num}`,
+            text: shareText,
+            url: shareUrl,
+          });
+          return;
+        } catch {
+          // Usuário cancelou ou fallback para cópia
+        }
+      }
+
       try {
         await navigator.clipboard.writeText(shareUrl);
-        els.copyProductLinkBtn.textContent = 'Link copiado!';
+        els.copyProductLinkBtn.textContent = 'Link copiado! ✨';
       } catch {
         els.copyProductLinkBtn.textContent = shareUrl;
       }
       setTimeout(() => {
         if (state.activeProduct) {
-          els.copyProductLinkBtn.textContent = 'Copiar link deste achado';
+          els.copyProductLinkBtn.textContent = 'Enviar link deste achadinho ✦';
         }
       }, 2200);
     });
