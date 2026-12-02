@@ -1028,12 +1028,35 @@ body.modal-open {
   }
 
   .ig-highlights {
-    max-width: 440px;
-    gap: 14px;
+    max-width: 100%;
+    gap: 18px;
+    justify-content: flex-start;
+  }
+
+  .ig-highlight {
+    width: 78px;
+  }
+
+  .ig-hl-ring {
+    width: 66px;
+    height: 66px;
   }
 
   .ig-search-bar {
     padding: 10px 28px 12px;
+  }
+
+  .top3-section {
+    padding: 12px 24px 8px;
+  }
+
+  .top3-grid {
+    gap: 12px;
+  }
+
+  .top3-grid .ig-tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
   }
 
   .ig-grid {
