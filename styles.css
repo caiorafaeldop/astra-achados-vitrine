@@ -316,6 +316,78 @@ body.modal-open {
   margin-left: 3px;
 }
 
+/* Official Shopee Coupon / Flash Sale Banner */
+.shopee-coupon-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #FFF0EC 0%, #FFE4EC 100%);
+  border: 1.5px solid #F6B9C9;
+  box-shadow: 0 4px 12px rgba(232, 106, 137, 0.14);
+  transition: transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.shopee-coupon-banner:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(232, 106, 137, 0.22);
+}
+
+.shopee-coupon-banner:active {
+  transform: scale(0.985);
+}
+
+.coupon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.coupon-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.coupon-texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.22;
+}
+
+.coupon-texts strong {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #8F1D44;
+}
+
+.coupon-texts span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #7D5566;
+}
+
+.coupon-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #E86A89 0%, #F18B75 100%);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 /* Pastel Crayon Highlights Row */
 .highlights-wrap {
   position: relative;

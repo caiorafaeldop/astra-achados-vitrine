@@ -321,6 +321,13 @@
         els.statTotal.textContent = String(state.produtos.length);
       }
       render();
+
+      // Se veio por link direto (?q=201 ou #201), já abre o modal do produto na cara do usuário!
+      const directNumMatch = state.query.trim().match(/^#?0*(\d+)$/);
+      if (directNumMatch) {
+        const target = state.produtos.find((p) => Number(p.numero) === parseInt(directNumMatch[1], 10));
+        if (target) openModal(target);
+      }
     } catch (error) {
       console.error('Falha ao carregar produtos:', error);
       els.grid.innerHTML = '';
