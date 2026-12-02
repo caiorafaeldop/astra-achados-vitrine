@@ -1,0 +1,11 @@
+{
+  "name": "astra-achados-vitrine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vitrine mobile-first Astra Achados — Tech, Setup & Casa Inteligente",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "add-product": "node scripts/adicionar-produto.mjs"
+  }
+}

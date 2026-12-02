@@ -1,0 +1,50 @@
+[
+  {
+    "numero": 4,
+    "slug": "tomada-inteligente-wifi-16a-alexa-google",
+    "titulo": "Tomada Inteligente Wi-Fi 16A com Monitor de Energia (Alexa & Google)",
+    "categoria": "Casa Inteligente",
+    "preco": "R$ 49,90",
+    "imagem": "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=640&q=80",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fsearch%3Fkeyword%3Dtomada%2520inteligente%2520wifi%252016a%2520alexa&affiliate_id=18304580251&sub_id=astra-04",
+    "loja": "Shopee",
+    "destaque": true,
+    "criadoEm": "2026-12-01"
+  },
+  {
+    "numero": 3,
+    "slug": "fita-led-rgb-wifi-5m-alexa-setup",
+    "titulo": "Fita LED Inteligente RGB Wi-Fi 5m Controle por App e Alexa",
+    "categoria": "Casa Inteligente",
+    "preco": "R$ 54,90",
+    "imagem": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=80",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fsearch%3Fkeyword%3Dfita%2520led%2520rgb%2520wifi%25205m%2520alexa&affiliate_id=18304580251&sub_id=astra-03",
+    "loja": "Shopee",
+    "destaque": false,
+    "criadoEm": "2026-12-01"
+  },
+  {
+    "numero": 2,
+    "slug": "mini-teclado-mecanico-60-rgb-switch-azul",
+    "titulo": "Mini Teclado Mecânico 60% RGB Compacto Switch Azul USB-C",
+    "categoria": "Setup & Tech",
+    "preco": "R$ 139,90",
+    "imagem": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=640&q=80",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fsearch%3Fkeyword%3Dteclado%2520mecanico%252060%2520rgb&affiliate_id=18304580251&sub_id=astra-02",
+    "loja": "Shopee",
+    "destaque": true,
+    "criadoEm": "2026-12-01"
+  },
+  {
+    "numero": 1,
+    "slug": "luminaria-barra-led-monitor-anti-reflexo-usb",
+    "titulo": "Luminária Barra LED de Monitor Anti-Reflexo com Dimmer USB",
+    "categoria": "Setup & Tech",
+    "preco": "R$ 89,90",
+    "imagem": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=640&q=80",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fsearch%3Fkeyword%3Dluminaria%2520barra%2520led%2520monitor%2520usb&affiliate_id=18304580251&sub_id=astra-01",
+    "loja": "Shopee",
+    "destaque": true,
+    "criadoEm": "2026-12-01"
+  }
+]
