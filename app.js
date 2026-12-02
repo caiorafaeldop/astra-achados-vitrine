@@ -5,12 +5,14 @@
   const state = {
     produtos: [],
     query: '',
-    filter: 'Todos',
+    filter: 'Favoritos',
     activeProduct: null,
   };
 
   const els = {
     grid: document.getElementById('productsGrid'),
+    top3Section: document.getElementById('top3Section'),
+    top3Grid: document.getElementById('top3Grid'),
     searchInput: document.getElementById('searchInput'),
     clearSearch: document.getElementById('clearSearch'),
     highlights: Array.from(document.querySelectorAll('.ig-highlight')),
@@ -40,35 +42,29 @@
 
   function formatNumber(num) {
     const n = Number(num);
-    if (!Number.isFinite(n)) return '#00';
-    return `#${String(n).padStart(2, '0')}`;
+    if (!Number.isFinite(n)) return '0';
+    return String(n);
   }
 
   function matchesSearch(produto, rawQuery) {
     const trimmed = rawQuery.trim();
     if (!trimmed) return true;
 
-    const numMatch = trimmed.match(/^#?(\d+)$/);
+    const numMatch = trimmed.match(/^#?0*(\d+)$/);
     if (numMatch) {
       const targetNum = parseInt(numMatch[1], 10);
-      const padded = String(produto.numero).padStart(2, '0');
-      return (
-        Number(produto.numero) === targetNum ||
-        padded.includes(numMatch[1]) ||
-        String(produto.numero).includes(numMatch[1])
-      );
+      return Number(produto.numero) === targetNum || String(produto.numero).includes(numMatch[1]);
     }
 
     const q = normalizeText(trimmed);
     const haystack = normalizeText(
-      `${formatNumber(produto.numero)} ${produto.numero} ${produto.titulo} ${produto.categoria} ${produto.loja} ${produto.slug || ''}`
+      `${produto.numero} ${produto.titulo} ${produto.categoria} ${produto.loja} ${produto.slug || ''}`
     );
     return haystack.includes(q);
   }
 
   function matchesCategory(produto, filter) {
-    if (filter === 'Todos') return true;
-    if (filter === 'Destaques') return Boolean(produto.destaque);
+    if (filter === 'Favoritos' || filter === 'Todos') return true;
     return normalizeText(produto.categoria) === normalizeText(filter);
   }
 
@@ -77,14 +73,14 @@
     const numLabel = formatNumber(produto.numero);
     const loja = produto.loja || 'Loja oficial';
 
-    els.modalNumber.textContent = numLabel;
+    els.modalNumber.textContent = `Nº ${numLabel}`;
     els.modalImage.src = produto.imagem || FALLBACK_IMG;
     els.modalImage.alt = produto.titulo;
     els.modalPrice.textContent = produto.preco || 'Ver preço';
     els.modalStore.textContent = loja;
     els.modalStore.classList.toggle('store-ml', normalizeText(loja).includes('mercado livre'));
     els.modalTitle.textContent = produto.titulo;
-    els.modalCategory.textContent = `${produto.categoria || 'Achado'} • Produto ${numLabel}`;
+    els.modalCategory.textContent = `${produto.categoria || 'Achadinho'} • Código ${numLabel}`;
     els.modalOfferLink.href = produto.linkAfiliado;
     els.modalOfferLink.textContent = `Ver oferta na ${loja} →`;
     els.copyProductLinkBtn.textContent = 'Enviar link deste achadinho ✦';
@@ -99,17 +95,24 @@
     state.activeProduct = null;
   }
 
-  function createTile(produto) {
+  function createTile(produto, rank = 0) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ig-tile';
     btn.dataset.numero = String(produto.numero);
-    btn.setAttribute('aria-label', `${formatNumber(produto.numero)} ${produto.titulo} — ${produto.preco}`);
+    btn.setAttribute('aria-label', `Código ${formatNumber(produto.numero)} ${produto.titulo} — ${produto.preco}`);
 
     const numBadge = document.createElement('span');
     numBadge.className = 'ig-tile-num';
     numBadge.textContent = formatNumber(produto.numero);
     btn.appendChild(numBadge);
+
+    if (rank > 0) {
+      const rankBadge = document.createElement('span');
+      rankBadge.className = 'top3-rank';
+      rankBadge.textContent = `${rank}º`;
+      btn.appendChild(rankBadge);
+    }
 
     const img = document.createElement('img');
     img.className = 'ig-tile-img';
@@ -144,28 +147,61 @@
     return btn;
   }
 
+  function getTop3() {
+    const explicit = state.produtos
+      .filter((p) => Number(p.top) >= 1 && Number(p.top) <= 3)
+      .sort((a, b) => Number(a.top) - Number(b.top));
+    if (explicit.length >= 3) return explicit.slice(0, 3);
+
+    const featured = state.produtos.filter((p) => Boolean(p.destaque));
+    const pool = [...explicit];
+    for (const p of [...featured, ...state.produtos]) {
+      if (pool.length >= 3) break;
+      if (!pool.some((x) => x.numero === p.numero)) pool.push(p);
+    }
+    return pool.slice(0, 3);
+  }
+
   function render() {
+    const isSearching = state.query.trim().length > 0;
+    const showTop3 = state.filter === 'Favoritos' && !isSearching && state.produtos.length >= 3;
+
+    let top3Ids = new Set();
+    if (showTop3 && els.top3Section && els.top3Grid) {
+      const top3 = getTop3();
+      top3Ids = new Set(top3.map((p) => p.numero));
+      els.top3Grid.innerHTML = '';
+      top3.forEach((p, idx) => {
+        els.top3Grid.appendChild(createTile(p, idx + 1));
+      });
+      els.top3Section.hidden = false;
+    } else if (els.top3Section) {
+      els.top3Section.hidden = true;
+    }
+
     const filtered = state.produtos.filter(
       (p) => matchesCategory(p, state.filter) && matchesSearch(p, state.query)
     );
+
+    const gridItems = showTop3 ? filtered.filter((p) => !top3Ids.has(p.numero)) : filtered;
 
     els.grid.innerHTML = '';
 
     if (filtered.length === 0) {
       els.emptyState.hidden = false;
-      els.resultsCount.textContent = '0 achados';
+      els.resultsCount.textContent = '0 achadinhos';
       return;
     }
 
     els.emptyState.hidden = true;
-    const label = filtered.length === 1 ? 'achado' : 'achados';
+    const label = filtered.length === 1 ? 'achadinho' : 'achadinhos';
     els.resultsCount.textContent =
-      state.filter === 'Todos' && !state.query.trim()
+      state.filter === 'Favoritos' && !isSearching
         ? `${filtered.length} ${label}`
         : `${filtered.length} de ${state.produtos.length} ${label}`;
 
     const fragment = document.createDocumentFragment();
-    for (const produto of filtered) {
+    for (const produto of gridItems) {
       fragment.appendChild(createTile(produto));
     }
     els.grid.appendChild(fragment);
@@ -191,7 +227,7 @@
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q') || params.get('n') || '';
     const hash = window.location.hash.replace(/^#/, '');
-    const initial = q || (/^\d+$/.test(hash) ? `#${hash}` : '');
+    const initial = q || (/^\d+$/.test(hash) ? hash : '');
     if (initial) {
       els.searchInput.value = initial;
       state.query = initial;
@@ -220,7 +256,7 @@
       els.searchInput.value = '';
       state.query = '';
       els.clearSearch.hidden = true;
-      setFilter('Todos');
+      setFilter('Favoritos');
     });
 
     els.closeModalBtn.addEventListener('click', closeModal);
@@ -235,20 +271,20 @@
 
     els.copyProductLinkBtn.addEventListener('click', async () => {
       if (!state.activeProduct) return;
-      const num = String(state.activeProduct.numero).padStart(2, '0');
+      const num = formatNumber(state.activeProduct.numero);
       const shareUrl = `${window.location.origin}${window.location.pathname}?q=${num}`;
-      const shareText = `Olha esse achadinho #${num} na Astra Achados: ${state.activeProduct.titulo} (${state.activeProduct.preco})`;
+      const shareText = `Olha esse achadinho ${num} na Astra Achados: ${state.activeProduct.titulo} (${state.activeProduct.preco})`;
 
       if (navigator.share) {
         try {
           await navigator.share({
-            title: `Astra Achados #${num}`,
+            title: `Astra Achados ${num}`,
             text: shareText,
             url: shareUrl,
           });
           return;
         } catch {
-          // Usuário cancelou ou fallback para cópia
+          // fallback para cópia
         }
       }
 
@@ -280,7 +316,7 @@
         throw new Error('Formato inválido em produtos.json');
       }
 
-      state.produtos = data.slice().sort((a, b) => Number(b.numero) - Number(a.numero));
+      state.produtos = data.slice().sort((a, b) => Number(a.numero) - Number(b.numero));
       if (els.statTotal) {
         els.statTotal.textContent = String(state.produtos.length);
       }

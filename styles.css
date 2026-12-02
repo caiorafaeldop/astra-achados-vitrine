@@ -341,13 +341,22 @@ body.modal-open {
 
 .ig-highlights {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  padding: 2px 6px 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 4px 2px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ig-highlights::-webkit-scrollbar {
+  display: none;
 }
 
 .ig-highlight {
+  flex: 0 0 auto;
+  width: 68px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -388,22 +397,38 @@ body.modal-open {
   background-size: 6px 6px;
 }
 
-/* Distinct cozy pastel tones matching reference */
-.hl-all .ig-hl-ring { background: rgba(232, 122, 150, 0.45); border: 1.5px solid #E87A96; }
-.hl-all .ig-hl-circle { background-color: #E87A96; }
-.hl-all .hl-underline { background: #E87A96; }
+/* Cozy pastel tones for Favoritos + A-Z categories */
+.hl-fav .ig-hl-ring { background: rgba(232, 122, 150, 0.45); border: 1.5px solid #E87A96; }
+.hl-fav .ig-hl-circle { background-color: #E87A96; }
+.hl-fav .hl-underline { background: #E87A96; }
 
-.hl-tech .ig-hl-ring { background: rgba(244, 186, 74, 0.45); border: 1.5px solid #F4BA4A; }
-.hl-tech .ig-hl-circle { background-color: #F4BA4A; }
-.hl-tech .hl-underline { background: #F4BA4A; }
+.hl-acc .ig-hl-ring { background: rgba(244, 186, 74, 0.45); border: 1.5px solid #F4BA4A; }
+.hl-acc .ig-hl-circle { background-color: #F4BA4A; }
+.hl-acc .hl-underline { background: #F4BA4A; }
 
-.hl-home .ig-hl-ring { background: rgba(125, 168, 207, 0.45); border: 1.5px solid #7DA8CF; }
-.hl-home .ig-hl-circle { background-color: #7DA8CF; }
-.hl-home .hl-underline { background: #7DA8CF; }
+.hl-bel .ig-hl-ring { background: rgba(241, 139, 117, 0.45); border: 1.5px solid #F18B75; }
+.hl-bel .ig-hl-circle { background-color: #F18B75; }
+.hl-bel .hl-underline { background: #F18B75; }
 
-.hl-star .ig-hl-ring { background: rgba(241, 139, 117, 0.45); border: 1.5px solid #F18B75; }
-.hl-star .ig-hl-circle { background-color: #F18B75; }
-.hl-star .hl-underline { background: #F18B75; }
+.hl-cama .ig-hl-ring { background: rgba(169, 142, 218, 0.45); border: 1.5px solid #A98EDA; }
+.hl-cama .ig-hl-circle { background-color: #A98EDA; }
+.hl-cama .hl-underline { background: #A98EDA; }
+
+.hl-casa .ig-hl-ring { background: rgba(125, 168, 207, 0.45); border: 1.5px solid #7DA8CF; }
+.hl-casa .ig-hl-circle { background-color: #7DA8CF; }
+.hl-casa .hl-underline { background: #7DA8CF; }
+
+.hl-moda .ig-hl-ring { background: rgba(234, 139, 179, 0.45); border: 1.5px solid #EA8BB3; }
+.hl-moda .ig-hl-circle { background-color: #EA8BB3; }
+.hl-moda .hl-underline { background: #EA8BB3; }
+
+.hl-pets .ig-hl-ring { background: rgba(127, 191, 158, 0.45); border: 1.5px solid #7FBF9E; }
+.hl-pets .ig-hl-circle { background-color: #7FBF9E; }
+.hl-pets .hl-underline { background: #7FBF9E; }
+
+.hl-tech .ig-hl-ring { background: rgba(114, 156, 209, 0.45); border: 1.5px solid #729CD1; }
+.hl-tech .ig-hl-circle { background-color: #729CD1; }
+.hl-tech .hl-underline { background: #729CD1; }
 
 .ig-highlight.active .ig-hl-ring {
   transform: scale(1.06);
@@ -540,6 +565,62 @@ body.modal-open {
   font-size: 0.86rem;
   font-weight: 800;
   color: var(--ink);
+}
+
+/* Top 3 Queridinhos Featured Strip */
+.top3-section {
+  padding: 10px 10px 6px;
+}
+
+.top3-section[hidden] {
+  display: none;
+}
+
+.top3-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px 7px;
+}
+
+.top3-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.top3-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+
+.top3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.top3-grid .ig-tile {
+  aspect-ratio: 4 / 5;
+  border: 2px solid #F4C25B;
+  box-shadow: 0 5px 14px rgba(244, 185, 66, 0.22);
+}
+
+.top3-rank {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #3A2500;
+  background: linear-gradient(135deg, #FDE68A 0%, #F4B942 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }
 
 /* 3x3 Visual Photo Grid */
