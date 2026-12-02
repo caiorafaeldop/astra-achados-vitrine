@@ -20,8 +20,7 @@
     "imagem": "./public/assets/produtos/achado-201.jpg",
     "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F1128533277%2F22293255997&affiliate_id=18304580251&sub_id=astra-201",
     "loja": "Shopee",
-    "destaque": true,
-    "top": 1,
+    "destaque": false,
     "criadoEm": "2026-12-02"
   },
   {
@@ -33,8 +32,44 @@
     "imagem": "./public/assets/produtos/achado-202.jpg",
     "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F1634932891%2F58263501282&affiliate_id=18304580251&sub_id=astra-202",
     "loja": "Shopee",
+    "destaque": false,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 203,
+    "slug": "perfume-arabe-yara-by-lattafa-edp-100ml",
+    "titulo": "Perfume Árabe Yara By Lattafa EDP 100ml",
+    "categoria": "Beleza",
+    "preco": "R$ 332,41",
+    "imagem": "./public/assets/produtos/achado-203.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2FPerfume-%25C3%2581rabe-Yara-By-Lattafa-EDP-100ml-i.495263155.23993134737&affiliate_id=18304580251&sub_id=astra-203",
+    "loja": "Shopee",
     "destaque": true,
     "top": 2,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 204,
+    "slug": "mascara-para-cilios-sace-lady-efeito-volumizador-e-a-prova-d",
+    "titulo": "Máscara para Cílios SACE LADY Efeito Volumizador e à Prova d'Água",
+    "categoria": "Beleza",
+    "preco": "R$ 26,99",
+    "imagem": "./public/assets/produtos/achado-204.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1926409865%2F58268887861&affiliate_id=18304580251&sub_id=astra-204",
+    "loja": "Shopee",
+    "destaque": false,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 205,
+    "slug": "escova-secadora-110-220v-alisador-eletrica-escova-de-ar-quen",
+    "titulo": "Escova Secadora 110/220v Alisador Elétrica Escova de ar quente Model",
+    "categoria": "Beleza",
+    "preco": "R$ 50,48",
+    "imagem": "./public/assets/produtos/achado-205.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1785186682%2F26744903175&affiliate_id=18304580251&sub_id=astra-205",
+    "loja": "Shopee",
+    "destaque": false,
     "criadoEm": "2026-12-02"
   },
   {
@@ -45,19 +80,6 @@
     "preco": "R$ 14,89",
     "imagem": "./public/assets/produtos/achado-301.jpg",
     "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F313660590%2F22893738408&affiliate_id=18304580251&sub_id=astra-301",
-    "loja": "Shopee",
-    "destaque": true,
-    "top": 3,
-    "criadoEm": "2026-12-02"
-  },
-  {
-    "numero": 401,
-    "slug": "fita-de-led-para-cozinha",
-    "titulo": "Fita de LED para Cozinha",
-    "categoria": "Casa & Cozinha",
-    "preco": "R$ 2.137,99",
-    "imagem": "./public/assets/produtos/achado-401.jpg",
-    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F872473112%2F21060740815&affiliate_id=18304580251&sub_id=astra-401",
     "loja": "Shopee",
     "destaque": false,
     "criadoEm": "2026-12-02"
@@ -94,6 +116,18 @@
     "preco": "R$ 73,15",
     "imagem": "./public/assets/produtos/achado-501.jpg",
     "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F270653864%2F4047578990&affiliate_id=18304580251&sub_id=astra-501",
+    "loja": "Shopee",
+    "destaque": false,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 502,
+    "slug": "kit-5-short-bermuda-infantil-juvenil-tactel-menino-praia-com",
+    "titulo": "Kit 5 Short Bermuda Infantil Juvenil Tactel Menino Praia Com Bolso  ",
+    "categoria": "Moda",
+    "preco": "R$ 46,07",
+    "imagem": "./public/assets/produtos/achado-502.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F424773647%2F58270211702&affiliate_id=18304580251&sub_id=astra-502",
     "loja": "Shopee",
     "destaque": false,
     "criadoEm": "2026-12-02"
@@ -142,6 +176,44 @@
     "preco": "R$ 48,98",
     "imagem": "./public/assets/produtos/achado-703.jpg",
     "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fopaanlp%2F1137221440%2F58202620015&affiliate_id=18304580251&sub_id=astra-703",
+    "loja": "Shopee",
+    "destaque": false,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 704,
+    "slug": "console-sony-playstation-5-slim-disk-1tb-dualsense-branco",
+    "titulo": "Console Sony PlayStation 5 Slim Disk 1TB DualSense Branco",
+    "categoria": "Tech & Úteis",
+    "preco": "R$ 4.985,48",
+    "imagem": "./public/assets/produtos/achado-704.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2FConsole-Sony-PlayStation-5-Slim-Disk-1TB-DualSense-Branco-i.301983687.23094287566&affiliate_id=18304580251&sub_id=astra-704",
+    "loja": "Shopee",
+    "destaque": true,
+    "top": 1,
+    "criadoEm": "2026-12-02"
+  },
+  {
+    "numero": 705,
+    "slug": "amazon-echo-dot-5-geracao-smart-speaker-com-alexa-branco",
+    "titulo": "Amazon Echo Dot 5ª Geração, Smart Speaker, com Alexa, Branco",
+    "categoria": "Tech & Úteis",
+    "preco": "R$ 680,02",
+    "imagem": "./public/assets/produtos/achado-705.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2FAmazon-Echo-Dot-5%25C2%25AA-Gera%25C3%25A7%25C3%25A3o-Smart-Speaker-com-Alexa-Branco-i.611215864.22299211643&affiliate_id=18304580251&sub_id=astra-705",
+    "loja": "Shopee",
+    "destaque": true,
+    "criadoEm": "2026-12-02",
+    "top": 3
+  },
+  {
+    "numero": 706,
+    "slug": "projetor-hy300-original-portatil-smart-android-4k-ultra-hd-h",
+    "titulo": "Projetor HY300 Original Portátil Smart Android 4K Ultra HD HDMI Wifi",
+    "categoria": "Tech & Úteis",
+    "preco": "R$ 351,41",
+    "imagem": "./public/assets/produtos/achado-706.jpg",
+    "linkAfiliado": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2FProjetor-HY300-Original-Port%25C3%25A1til-Smart-Android-4K-Ultra-HD-HDMI-Wifi-Bluetooth-Alto-Falante-Embutido-i.718814932.23898821757&affiliate_id=18304580251&sub_id=astra-706",
     "loja": "Shopee",
     "destaque": false,
     "criadoEm": "2026-12-02"
