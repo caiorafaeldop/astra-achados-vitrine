@@ -28,7 +28,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT_DIR, 'public', 'data', 'produtos.json');
 const FALLBACK_IMAGE = './public/assets/astra-achados-logo.jpg';
 
-const VALID_CATEGORIES = new Set(['Setup & Tech', 'Casa Inteligente']);
+const VALID_CATEGORIES = new Set(['Casa & Cozinha', 'Beleza & Moda', 'Tech & Úteis', 'Setup & Tech', 'Casa Inteligente']);
 
 function parseArgs(argv) {
   const args = {};
