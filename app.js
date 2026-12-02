@@ -32,18 +32,17 @@
     return `#${String(n).padStart(2, '0')}`;
   }
 
-  function getStoreClass(loja) {
+  function getStoreDotClass(loja) {
     const norm = normalizeText(loja);
-    if (norm.includes('shopee')) return 'store-shopee';
-    if (norm.includes('mercado livre')) return 'store-ml';
-    return 'store-default';
+    if (norm.includes('shopee')) return 'shopee';
+    if (norm.includes('mercado livre')) return 'ml';
+    return 'default';
   }
 
   function matchesSearch(produto, rawQuery) {
     const trimmed = rawQuery.trim();
     if (!trimmed) return true;
 
-    // Numeric search: supports "#01", "01", "1", "#14", "14"
     const numMatch = trimmed.match(/^#?(\d+)$/);
     if (numMatch) {
       const targetNum = parseInt(numMatch[1], 10);
@@ -81,15 +80,6 @@
     numBadge.textContent = formatNumber(produto.numero);
     media.appendChild(numBadge);
 
-    if (produto.destaque) {
-      const featBadge = document.createElement('span');
-      featBadge.className = 'featured-badge';
-      featBadge.title = 'Destaque Astra';
-      featBadge.setAttribute('aria-label', 'Produto em destaque');
-      featBadge.textContent = '★';
-      media.appendChild(featBadge);
-    }
-
     const img = document.createElement('img');
     img.className = 'card-image';
     img.src = produto.imagem || FALLBACK_IMG;
@@ -120,8 +110,11 @@
     price.textContent = produto.preco || 'Ver preço';
 
     const store = document.createElement('span');
-    store.className = `store-badge ${getStoreClass(produto.loja)}`;
-    store.textContent = produto.loja || 'Oferta';
+    store.className = 'store-tag';
+    const dot = document.createElement('span');
+    dot.className = `store-dot ${getStoreDotClass(produto.loja)}`;
+    store.appendChild(dot);
+    store.appendChild(document.createTextNode(produto.loja || 'Oferta'));
 
     meta.appendChild(price);
     meta.appendChild(store);
@@ -132,8 +125,8 @@
     link.href = produto.linkAfiliado;
     link.target = '_blank';
     link.rel = 'noopener noreferrer sponsored';
-    link.textContent = 'Ver oferta →';
     link.setAttribute('aria-label', `Ver oferta de ${produto.titulo} (${formatNumber(produto.numero)})`);
+    link.innerHTML = 'Ver oferta <span class="arrow" aria-hidden="true">→</span>';
     body.appendChild(link);
 
     article.appendChild(media);
@@ -150,7 +143,7 @@
 
     if (filtered.length === 0) {
       els.emptyState.hidden = false;
-      els.resultsCount.innerHTML = '<strong>0</strong> achados encontrados';
+      els.resultsCount.innerHTML = '<strong>0</strong> achados';
       return;
     }
 
@@ -160,7 +153,7 @@
     if (state.query.trim() || state.filter !== 'Todos') {
       els.resultsCount.innerHTML = `<strong>${filtered.length}</strong> de ${total} ${label}`;
     } else {
-      els.resultsCount.innerHTML = `<strong>${filtered.length}</strong> ${label} selecionados`;
+      els.resultsCount.innerHTML = `<strong>${filtered.length}</strong> ${label}`;
     }
 
     const fragment = document.createDocumentFragment();
@@ -237,13 +230,12 @@
         throw new Error('Formato inválido em produtos.json');
       }
 
-      // Always sort newest (highest numero) first
       state.produtos = data.slice().sort((a, b) => Number(b.numero) - Number(a.numero));
       render();
     } catch (error) {
       console.error('Falha ao carregar produtos:', error);
       els.grid.innerHTML = '';
-      els.resultsCount.textContent = 'Não foi possível carregar os achados.';
+      els.resultsCount.textContent = 'Erro ao carregar catálogo.';
       els.emptyState.hidden = false;
     }
   }
