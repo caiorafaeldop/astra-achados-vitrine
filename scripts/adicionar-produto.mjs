@@ -1,29 +1,20 @@
 #!/usr/bin/env node
 /**
- * Script utilitário Astra Achados — adiciona um novo produto no topo de public/data/produtos.json
- * (auto-incrementando `numero`) e opcionalmente executa git add / commit / push.
+ * Script utilitário Astra Achados — adiciona ou atualiza um produto no topo de public/data/produtos.json
+ * e opcionalmente executa git add / commit / push.
  *
- * Exemplos:
+ * Totalmente compatível com o robô (ferramentas/astra-achados/lib/publicar.mjs):
  *   node scripts/adicionar-produto.mjs \
- *     --titulo "Carregador GaN 65W 3 Portas USB-C" \
+ *     --numero 1 \
+ *     --nome "Barra de Luz LED para Monitor (Light Bar)" \
  *     --categoria "Setup & Tech" \
- *     --preco "R$ 99,90" \
- *     --imagem "https://..." \
+ *     --preco "R$ 89 a R$ 149" \
  *     --link "https://s.shopee.com.br/an_redir?..." \
- *     --loja "Shopee" \
- *     --destaque true \
- *     --push
- *
- *   # Também aceita --origin-link + env SHOPEE_AFFILIATE_ID para montar o an_redir automaticamente:
- *   SHOPEE_AFFILIATE_ID=12345 node scripts/adicionar-produto.mjs \
- *     --titulo "Fone Bluetooth ANC" \
- *     --categoria "Setup & Tech" \
- *     --preco "R$ 119,90" \
  *     --imagem "https://..." \
- *     --origin-link "https://shopee.com.br/..."
+ *     --descricao "..."
  *
- *   # Ou via JSON direto (ideal para automação do robô de vídeos):
- *   node scripts/adicionar-produto.mjs --json '{"titulo":"...","categoria":"Setup & Tech","preco":"R$ 79,90","imagem":"https://...","linkAfiliado":"https://...","loja":"Shopee","destaque":true}' --push
+ * Também aceita --titulo (alias de --nome), --loja, --destaque, --slug, --criado-em,
+ * --origin-link (com env SHOPEE_AFFILIATE_ID), --json, --push, --no-push e --dry-run.
  */
 
 import fs from 'node:fs';
@@ -35,6 +26,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT_DIR, 'public', 'data', 'produtos.json');
+const FALLBACK_IMAGE = './public/assets/astra-achados-logo.jpg';
 
 const VALID_CATEGORIES = new Set(['Setup & Tech', 'Casa Inteligente']);
 
@@ -43,6 +35,11 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (!token.startsWith('--')) continue;
+    const eqIdx = token.indexOf('=');
+    if (eqIdx > 2) {
+      args[token.slice(2, eqIdx)] = token.slice(eqIdx + 1);
+      continue;
+    }
     const key = token.slice(2);
     const next = argv[i + 1];
     if (!next || next.startsWith('--')) {
@@ -80,6 +77,13 @@ function todayISO() {
   return `${y}-${m}-${d}`;
 }
 
+function inferStore(link, explicitStore) {
+  if (explicitStore) return explicitStore;
+  const lower = String(link || '').toLowerCase();
+  if (lower.includes('mercadolivre') || lower.includes('meli')) return 'Mercado Livre';
+  return 'Shopee';
+}
+
 function buildShopeeAffiliateLink(originLink, numero) {
   const affiliateId = process.env.SHOPEE_AFFILIATE_ID;
   if (!affiliateId) {
@@ -91,8 +95,24 @@ function buildShopeeAffiliateLink(originLink, numero) {
 
 function printUsage() {
   console.log(`Uso:
-  node scripts/adicionar-produto.mjs --titulo "..." --categoria "Setup & Tech" --preco "R$ 89,90" --imagem "https://..." --link "https://..." [--loja "Shopee"] [--destaque true] [--slug "..."] [--criado-em "YYYY-MM-DD"] [--dry-run] [--push]
-  node scripts/adicionar-produto.mjs --json '{"titulo":"...", ...}' [--dry-run] [--push]`);
+  node scripts/adicionar-produto.mjs --titulo "..." --categoria "Setup & Tech" --preco "R$ 89,90" --imagem "https://..." --link "https://..." [--numero N] [--loja "Shopee"] [--destaque true] [--push] [--no-push] [--dry-run]
+  node scripts/adicionar-produto.mjs --numero 1 --nome "..." --categoria "Setup & Tech" --preco "R$ 89 a R$ 149" --link "https://..." [--imagem "https://..."] [--descricao "..."]
+  node scripts/adicionar-produto.mjs --json '{"titulo":"...", ...}' [--push] [--dry-run]`);
+}
+
+function gitPublish(numTag, titulo) {
+  execFileSync('git', ['add', 'public/data/produtos.json'], { cwd: ROOT_DIR, stdio: 'inherit' });
+  try {
+    execFileSync('git', ['diff', '--cached', '--quiet'], { cwd: ROOT_DIR, stdio: 'ignore' });
+    console.log('Nenhuma alteração pendente em public/data/produtos.json para commit.');
+    return;
+  } catch {
+    // Há alterações staged — segue para commit e push
+  }
+  const commitMsg = `feat(vitrine): atualiza achado ${numTag} - ${titulo}`;
+  execFileSync('git', ['commit', '-m', commitMsg], { cwd: ROOT_DIR, stdio: 'inherit' });
+  execFileSync('git', ['push'], { cwd: ROOT_DIR, stdio: 'inherit' });
+  console.log(`Commit e push concluídos: ${commitMsg}`);
 }
 
 function main() {
@@ -126,15 +146,15 @@ function main() {
     const n = Number(item.numero);
     return Number.isFinite(n) && n > max ? n : max;
   }, 0);
-  const numero = maxNumero + 1;
 
-  const titulo = String(args.titulo || input.titulo || '').trim();
+  const explicitNumero = Number.parseInt(args.numero ?? input.numero, 10);
+  const numero = Number.isFinite(explicitNumero) && explicitNumero > 0 ? explicitNumero : maxNumero + 1;
+
+  const titulo = String(args.titulo || args.nome || input.titulo || input.nome || '').trim();
   const categoria = String(args.categoria || input.categoria || 'Setup & Tech').trim();
-  const preco = String(args.preco || input.preco || '').trim();
-  const imagem = String(args.imagem || input.imagem || '').trim();
-  const loja = String(args.loja || input.loja || 'Shopee').trim();
-  const destaque = parseBool(args.destaque ?? input.destaque, false);
-  const criadoEm = String(args['criado-em'] || input.criadoEm || todayISO()).trim();
+  const preco = String(args.preco || input.preco || 'Ver oferta').trim();
+  const imagem = String(args.imagem || args.imagemUrl || input.imagem || input.imagemUrl || '').trim() || FALLBACK_IMAGE;
+  const criadoEm = String(args['criado-em'] || input.criadoEm || todayISO()).trim().slice(0, 10);
   const slug = String(args.slug || input.slug || slugify(titulo)).trim();
 
   let linkAfiliado = String(args.link || args.linkAfiliado || input.linkAfiliado || '').trim();
@@ -143,10 +163,11 @@ function main() {
     linkAfiliado = buildShopeeAffiliateLink(originLink, numero);
   }
 
+  const loja = inferStore(linkAfiliado, String(args.loja || input.loja || '').trim());
+  const destaque = parseBool(args.destaque ?? input.destaque, true);
+
   const missing = [];
-  if (!titulo) missing.push('titulo');
-  if (!preco) missing.push('preco');
-  if (!imagem) missing.push('imagem');
+  if (!titulo) missing.push('titulo / nome');
   if (!linkAfiliado) missing.push('link / linkAfiliado');
 
   if (missing.length > 0) {
@@ -172,24 +193,25 @@ function main() {
     criadoEm,
   };
 
-  const atualizados = [novoProduto, ...produtos];
+  // Upsert por `numero` (se já existe, substitui sem duplicar) e ordena mais recente primeiro
+  const semDuplicata = produtos.filter((p) => Number(p.numero) !== numero);
+  const atualizados = [novoProduto, ...semDuplicata].sort((a, b) => Number(b.numero) - Number(a.numero));
 
   if (args['dry-run']) {
-    console.log('[dry-run] Produto que seria inserido no topo:');
+    console.log('[dry-run] Produto que seria gravado em public/data/produtos.json:');
     console.log(JSON.stringify(novoProduto, null, 2));
     return;
   }
 
   fs.writeFileSync(DATA_PATH, `${JSON.stringify(atualizados, null, 2)}\n`, 'utf8');
   const numTag = `#${String(numero).padStart(2, '0')}`;
-  console.log(`Produto ${numTag} adicionado em public/data/produtos.json (${titulo}).`);
+  console.log(`Produto ${numTag} salvo em public/data/produtos.json (${titulo}).`);
 
-  if (args.push) {
-    const commitMsg = `feat(vitrine): adiciona achado ${numTag} - ${titulo}`;
-    execFileSync('git', ['add', 'public/data/produtos.json'], { cwd: ROOT_DIR, stdio: 'inherit' });
-    execFileSync('git', ['commit', '-m', commitMsg], { cwd: ROOT_DIR, stdio: 'inherit' });
-    execFileSync('git', ['push'], { cwd: ROOT_DIR, stdio: 'inherit' });
-    console.log(`Commit e push concluídos: ${commitMsg}`);
+  // Faz push quando --push é passado OU quando chamado pelo robô (--nome + --numero), exceto se --no-push
+  const chamadoPeloRobo = Boolean(args.nome && args.numero);
+  const deveFazerPush = !args['no-push'] && (Boolean(args.push) || chamadoPeloRobo);
+  if (deveFazerPush) {
+    gitPublish(numTag, titulo);
   }
 }
 
