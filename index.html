@@ -3,84 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080A0F" />
-  <title>Astra Achados — Tech, Setup &amp; Casa Inteligente</title>
-  <meta name="description" content="Curadoria Astra Achados: achados selecionados de Tech, Setup e Casa Inteligente na Shopee e Mercado Livre. Busque pelo número do vídeo (#01, #02...)." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Astra Achados (@astraachados) • Tech, Setup &amp; Casa Inteligente</title>
+  <meta name="description" content="Achados Tech, Setup e Casa Inteligente selecionados pela Astra Achados. Encontre pelo número do vídeo (#01, #02...) e abra a oferta oficial." />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Astra Achados — Tech, Setup &amp; Casa Inteligente" />
+  <meta property="og:title" content="Astra Achados • Tech, Setup &amp; Casa Inteligente" />
   <meta property="og:description" content="Encontre pelo número do vídeo (#01, #02...) os melhores achados Tech, Setup e Casa Inteligente." />
   <meta property="og:image" content="./public/assets/astra-achados-logo.jpg" />
 
   <link rel="icon" type="image/jpeg" href="./public/assets/astra-achados-logo.jpg" />
   <link rel="apple-touch-icon" href="./public/assets/astra-achados-logo.jpg" />
 
-  <!-- Editorial Tech Typography: Space Grotesk + Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Clean Editorial Header -->
-    <header class="site-header">
-      <div class="brand-left">
-        <img
-          src="./public/assets/astra-achados-logo.jpg"
-          alt="Astra Achados"
-          class="brand-logo"
-          width="44"
-          height="44"
-        />
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1 class="brand-name">Astra Achados</h1>
-            <svg class="verified-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-label="Curadoria verificada">
-              <circle cx="10" cy="10" r="9" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.2" />
-              <path d="M6.6 10.3l2.1 2.1 4.7-4.8" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <div class="ig-app">
+    <!-- Top Bar (Instagram Profile Header Bar) -->
+    <header class="ig-topbar">
+      <div class="ig-topbar-inner">
+        <div class="ig-username-wrap">
+          <span class="ig-username">astraachados</span>
+          <svg class="ig-verified" viewBox="0 0 24 24" width="16" height="16" aria-label="Perfil verificado">
+            <circle cx="12" cy="12" r="10.5" fill="#0095F6" />
+            <path d="M8.2 12.4l2.4 2.5 5.2-5.4" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <nav class="ig-top-actions" aria-label="Redes sociais">
+          <a
+            href="https://instagram.com/astraachados"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ig-icon-btn"
+            aria-label="Instagram"
+            title="Abrir Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
             </svg>
+          </a>
+          <a
+            href="https://tiktok.com/@astraachados"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ig-icon-btn"
+            aria-label="TikTok"
+            title="Abrir TikTok"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Instagram Profile Section -->
+    <section class="ig-profile" aria-label="Perfil Astra Achados">
+      <div class="ig-profile-row">
+        <div class="ig-avatar-ring">
+          <img
+            src="./public/assets/astra-achados-logo.jpg"
+            alt="Foto de perfil Astra Achados"
+            class="ig-avatar"
+            width="78"
+            height="78"
+          />
+        </div>
+
+        <div class="ig-stats" aria-label="Resumo do catálogo">
+          <div class="ig-stat">
+            <strong id="statTotal">—</strong>
+            <span>achados</span>
           </div>
-          <p class="brand-tagline">Curadoria Tech, Setup &amp; Casa Inteligente</p>
+          <div class="ig-stat">
+            <strong>Shopee</strong>
+            <span>&amp; M. Livre</span>
+          </div>
+          <div class="ig-stat">
+            <strong>100%</strong>
+            <span>oficiais</span>
+          </div>
         </div>
       </div>
 
-      <nav class="social-links" aria-label="Redes sociais">
-        <a
-          href="https://instagram.com/astraachados"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-link"
-          aria-label="Instagram"
-          title="Instagram"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-            <circle cx="12" cy="12" r="4.2" />
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-          </svg>
-        </a>
-        <a
-          href="https://tiktok.com/@astraachados"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-link"
-          aria-label="TikTok"
-          title="TikTok"
-        >
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z" />
-          </svg>
-        </a>
-      </nav>
-    </header>
+      <div class="ig-bio">
+        <h1 class="ig-display-name">Astra Achados</h1>
+        <p class="ig-category-label">Tech, Setup &amp; Casa Inteligente</p>
+        <p class="ig-bio-text">Toque na foto do achado ou pesquise pelo número do vídeo (<strong>#01</strong>, <strong>#02</strong>...) para abrir a oferta.</p>
+      </div>
 
-    <!-- Sticky Search & Category Filters -->
-    <section class="controls-bar" aria-label="Busca e filtros">
-      <div class="search-field">
-        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Story Highlights Style Category Filters -->
+      <div class="ig-highlights" role="tablist" aria-label="Filtrar por categoria">
+        <button type="button" class="ig-highlight active" data-filter="Todos" role="tab" aria-selected="true">
+          <span class="ig-hl-ring">
+            <span class="ig-hl-circle">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+          </span>
+          <span class="ig-hl-label">Todos</span>
+        </button>
+
+        <button type="button" class="ig-highlight" data-filter="Setup & Tech" role="tab" aria-selected="false">
+          <span class="ig-hl-ring">
+            <span class="ig-hl-circle">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="13" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </span>
+          </span>
+          <span class="ig-hl-label">Setup &amp; Tech</span>
+        </button>
+
+        <button type="button" class="ig-highlight" data-filter="Casa Inteligente" role="tab" aria-selected="false">
+          <span class="ig-hl-ring">
+            <span class="ig-hl-circle">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+                <path d="M9.5 21v-6h5v6" />
+              </svg>
+            </span>
+          </span>
+          <span class="ig-hl-label">Casa Smart</span>
+        </button>
+
+        <button type="button" class="ig-highlight" data-filter="Destaques" role="tab" aria-selected="false">
+          <span class="ig-hl-ring">
+            <span class="ig-hl-circle">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.6 12 17.5 6.2 20.6 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8" />
+              </svg>
+            </span>
+          </span>
+          <span class="ig-hl-label">Destaques</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sticky Search Bar (Instagram Explore Style) -->
+    <section class="ig-search-bar" aria-label="Pesquisar achados">
+      <div class="ig-search-box">
+        <svg class="ig-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5" />
           <path d="M20 20l-3.8-3.8" />
         </svg>
@@ -90,65 +163,99 @@
           inputmode="search"
           autocomplete="off"
           spellcheck="false"
-          placeholder="Digite o número (#01, 04) ou nome do produto..."
-          aria-label="Buscar achado por número ou palavra-chave"
+          placeholder="Pesquisar nº (#01, 04) ou produto..."
+          aria-label="Pesquisar achado por número ou palavra-chave"
         />
-        <button id="clearSearch" class="clear-btn" type="button" aria-label="Limpar busca" hidden>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <button id="clearSearch" class="ig-clear-btn" type="button" aria-label="Limpar busca" hidden>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Instagram Feed Divider Bar -->
+    <div class="ig-feed-tabs">
+      <div class="ig-feed-tab-active">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+        </svg>
+        <span id="resultsCount">Carregando...</span>
+      </div>
+    </div>
+
+    <!-- 3x3 Visual Instagram Grid -->
+    <main id="mainContent">
+      <section id="productsGrid" class="ig-grid" aria-live="polite" aria-label="Grade de achados">
+        <div class="ig-tile skeleton-tile" aria-hidden="true"></div>
+        <div class="ig-tile skeleton-tile" aria-hidden="true"></div>
+        <div class="ig-tile skeleton-tile" aria-hidden="true"></div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="ig-empty" hidden>
+        <p class="ig-empty-title">Nenhum achado encontrado</p>
+        <p class="ig-empty-sub">Tente outro número (ex.: <strong>#01</strong>) ou toque abaixo para ver todos.</p>
+        <button id="resetFiltersBtn" type="button" class="ig-reset-btn">Ver todos os achados</button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ig-footer">
+      <p><strong>Astra Achados</strong> • Links de afiliado oficiais (Shopee e Mercado Livre).</p>
+      <p>Preços e estoques podem mudar na loja oficial.</p>
+    </footer>
+  </div>
+
+  <!-- Instagram-style Product Post Modal / Bottom Sheet -->
+  <div id="productModal" class="ig-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="ig-modal-sheet">
+      <div class="ig-modal-handle" aria-hidden="true"></div>
+
+      <div class="ig-modal-header">
+        <div class="ig-modal-author">
+          <img src="./public/assets/astra-achados-logo.jpg" alt="" class="ig-modal-avatar" width="28" height="28" />
+          <span class="ig-modal-user">astraachados</span>
+          <span id="modalNumber" class="ig-modal-num">#01</span>
+        </div>
+        <button id="closeModalBtn" type="button" class="ig-modal-close" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="chips-scroll">
-        <div class="chips-row" role="tablist" aria-label="Categorias">
-          <button type="button" class="chip active" data-filter="Todos" role="tab" aria-selected="true">Todos</button>
-          <button type="button" class="chip" data-filter="Setup & Tech" role="tab" aria-selected="false">Setup &amp; Tech</button>
-          <button type="button" class="chip" data-filter="Casa Inteligente" role="tab" aria-selected="false">Casa Inteligente</button>
-          <button type="button" class="chip" data-filter="Destaques" role="tab" aria-selected="false">Destaques</button>
-        </div>
+      <div class="ig-modal-media">
+        <img id="modalImage" src="" alt="" class="ig-modal-img" />
       </div>
-    </section>
 
-    <!-- Minimal Count Header -->
-    <div class="results-bar">
-      <span id="resultsCount" class="results-count">Carregando...</span>
-      <span class="results-order">Recentes primeiro</span>
+      <div class="ig-modal-body">
+        <div class="ig-modal-meta-row">
+          <span id="modalPrice" class="ig-modal-price">R$ 0,00</span>
+          <span id="modalStore" class="ig-modal-store">Shopee</span>
+        </div>
+
+        <h2 id="modalTitle" class="ig-modal-title"></h2>
+        <p id="modalCategory" class="ig-modal-category"></p>
+
+        <a
+          id="modalOfferLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="ig-modal-cta"
+        >
+          Ver oferta oficial →
+        </a>
+
+        <button id="copyProductLinkBtn" type="button" class="ig-modal-secondary">
+          Copiar link deste achado
+        </button>
+      </div>
     </div>
-
-    <!-- Product Grid -->
-    <main id="mainContent">
-      <section id="productsGrid" class="products-grid" aria-live="polite" aria-label="Catálogo de achados">
-        <article class="product-card skeleton-card" aria-hidden="true">
-          <div class="skeleton-media"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line w-90"></div>
-            <div class="skeleton-line w-50"></div>
-            <div class="skeleton-btn"></div>
-          </div>
-        </article>
-        <article class="product-card skeleton-card" aria-hidden="true">
-          <div class="skeleton-media"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line w-90"></div>
-            <div class="skeleton-line w-50"></div>
-            <div class="skeleton-btn"></div>
-          </div>
-        </article>
-      </section>
-
-      <section id="emptyState" class="empty-state" hidden>
-        <p class="empty-title">Nenhum achado encontrado</p>
-        <p class="empty-text">Tente outro número (ex.: <strong>#01</strong>) ou limpe os filtros.</p>
-        <button id="resetFiltersBtn" type="button" class="reset-btn">Mostrar todos</button>
-      </section>
-    </main>
-
-    <!-- Understated Footer -->
-    <footer class="site-footer">
-      <p>Astra Achados · Links oficiais de afiliado (Shopee &amp; Mercado Livre).</p>
-      <p class="footer-sub">Preços e disponibilidade sujeitos a alteração nas lojas.</p>
-    </footer>
   </div>
 
   <script src="./app.js" defer></script>

@@ -6,16 +6,28 @@
     produtos: [],
     query: '',
     filter: 'Todos',
+    activeProduct: null,
   };
 
   const els = {
     grid: document.getElementById('productsGrid'),
     searchInput: document.getElementById('searchInput'),
     clearSearch: document.getElementById('clearSearch'),
-    chips: Array.from(document.querySelectorAll('.chip')),
+    highlights: Array.from(document.querySelectorAll('.ig-highlight')),
     resultsCount: document.getElementById('resultsCount'),
+    statTotal: document.getElementById('statTotal'),
     emptyState: document.getElementById('emptyState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+    modal: document.getElementById('productModal'),
+    closeModalBtn: document.getElementById('closeModalBtn'),
+    modalNumber: document.getElementById('modalNumber'),
+    modalImage: document.getElementById('modalImage'),
+    modalPrice: document.getElementById('modalPrice'),
+    modalStore: document.getElementById('modalStore'),
+    modalTitle: document.getElementById('modalTitle'),
+    modalCategory: document.getElementById('modalCategory'),
+    modalOfferLink: document.getElementById('modalOfferLink'),
+    copyProductLinkBtn: document.getElementById('copyProductLinkBtn'),
   };
 
   function normalizeText(value) {
@@ -30,13 +42,6 @@
     const n = Number(num);
     if (!Number.isFinite(n)) return '#00';
     return `#${String(n).padStart(2, '0')}`;
-  }
-
-  function getStoreDotClass(loja) {
-    const norm = normalizeText(loja);
-    if (norm.includes('shopee')) return 'shopee';
-    if (norm.includes('mercado livre')) return 'ml';
-    return 'default';
   }
 
   function matchesSearch(produto, rawQuery) {
@@ -67,21 +72,47 @@
     return normalizeText(produto.categoria) === normalizeText(filter);
   }
 
-  function createProductCard(produto) {
-    const article = document.createElement('article');
-    article.className = 'product-card';
-    article.dataset.numero = String(produto.numero);
+  function openModal(produto) {
+    state.activeProduct = produto;
+    const numLabel = formatNumber(produto.numero);
+    const loja = produto.loja || 'Loja oficial';
 
-    const media = document.createElement('div');
-    media.className = 'card-media';
+    els.modalNumber.textContent = numLabel;
+    els.modalImage.src = produto.imagem || FALLBACK_IMG;
+    els.modalImage.alt = produto.titulo;
+    els.modalPrice.textContent = produto.preco || 'Ver preço';
+    els.modalStore.textContent = loja;
+    els.modalStore.classList.toggle('store-ml', normalizeText(loja).includes('mercado livre'));
+    els.modalTitle.textContent = produto.titulo;
+    els.modalCategory.textContent = `${produto.categoria || 'Achado'} • Produto ${numLabel}`;
+    els.modalOfferLink.href = produto.linkAfiliado;
+    els.modalOfferLink.textContent = `Ver oferta na ${loja} →`;
+    els.copyProductLinkBtn.textContent = 'Copiar link deste achado';
+
+    els.modal.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function closeModal() {
+    els.modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    state.activeProduct = null;
+  }
+
+  function createTile(produto) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ig-tile';
+    btn.dataset.numero = String(produto.numero);
+    btn.setAttribute('aria-label', `${formatNumber(produto.numero)} ${produto.titulo} — ${produto.preco}`);
 
     const numBadge = document.createElement('span');
-    numBadge.className = 'number-badge';
+    numBadge.className = 'ig-tile-num';
     numBadge.textContent = formatNumber(produto.numero);
-    media.appendChild(numBadge);
+    btn.appendChild(numBadge);
 
     const img = document.createElement('img');
-    img.className = 'card-image';
+    img.className = 'ig-tile-img';
     img.src = produto.imagem || FALLBACK_IMG;
     img.alt = produto.titulo;
     img.loading = 'lazy';
@@ -92,46 +123,25 @@
         img.src = FALLBACK_IMG;
       }
     });
-    media.appendChild(img);
+    btn.appendChild(img);
 
-    const body = document.createElement('div');
-    body.className = 'card-body';
-
-    const title = document.createElement('h2');
-    title.className = 'card-title';
-    title.textContent = produto.titulo;
-    body.appendChild(title);
-
-    const meta = document.createElement('div');
-    meta.className = 'card-meta';
+    const overlay = document.createElement('div');
+    overlay.className = 'ig-tile-overlay';
 
     const price = document.createElement('span');
-    price.className = 'card-price';
+    price.className = 'ig-tile-price';
     price.textContent = produto.preco || 'Ver preço';
 
-    const store = document.createElement('span');
-    store.className = 'store-tag';
-    const dot = document.createElement('span');
-    dot.className = `store-dot ${getStoreDotClass(produto.loja)}`;
-    store.appendChild(dot);
-    store.appendChild(document.createTextNode(produto.loja || 'Oferta'));
+    const name = document.createElement('span');
+    name.className = 'ig-tile-name';
+    name.textContent = produto.titulo;
 
-    meta.appendChild(price);
-    meta.appendChild(store);
-    body.appendChild(meta);
+    overlay.appendChild(price);
+    overlay.appendChild(name);
+    btn.appendChild(overlay);
 
-    const link = document.createElement('a');
-    link.className = 'offer-btn';
-    link.href = produto.linkAfiliado;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer sponsored';
-    link.setAttribute('aria-label', `Ver oferta de ${produto.titulo} (${formatNumber(produto.numero)})`);
-    link.innerHTML = 'Ver oferta <span class="arrow" aria-hidden="true">→</span>';
-    body.appendChild(link);
-
-    article.appendChild(media);
-    article.appendChild(body);
-    return article;
+    btn.addEventListener('click', () => openModal(produto));
+    return btn;
   }
 
   function render() {
@@ -143,32 +153,30 @@
 
     if (filtered.length === 0) {
       els.emptyState.hidden = false;
-      els.resultsCount.innerHTML = '<strong>0</strong> achados';
+      els.resultsCount.textContent = '0 achados';
       return;
     }
 
     els.emptyState.hidden = true;
-    const total = state.produtos.length;
     const label = filtered.length === 1 ? 'achado' : 'achados';
-    if (state.query.trim() || state.filter !== 'Todos') {
-      els.resultsCount.innerHTML = `<strong>${filtered.length}</strong> de ${total} ${label}`;
-    } else {
-      els.resultsCount.innerHTML = `<strong>${filtered.length}</strong> ${label}`;
-    }
+    els.resultsCount.textContent =
+      state.filter === 'Todos' && !state.query.trim()
+        ? `${filtered.length} ${label}`
+        : `${filtered.length} de ${state.produtos.length} ${label}`;
 
     const fragment = document.createDocumentFragment();
     for (const produto of filtered) {
-      fragment.appendChild(createProductCard(produto));
+      fragment.appendChild(createTile(produto));
     }
     els.grid.appendChild(fragment);
   }
 
   function setFilter(nextFilter) {
     state.filter = nextFilter;
-    for (const chip of els.chips) {
-      const isActive = chip.dataset.filter === nextFilter;
-      chip.classList.toggle('active', isActive);
-      chip.setAttribute('aria-selected', String(isActive));
+    for (const hl of els.highlights) {
+      const isActive = hl.dataset.filter === nextFilter;
+      hl.classList.toggle('active', isActive);
+      hl.setAttribute('aria-selected', String(isActive));
     }
     render();
   }
@@ -202,9 +210,9 @@
       els.searchInput.focus();
     });
 
-    for (const chip of els.chips) {
-      chip.addEventListener('click', () => {
-        setFilter(chip.dataset.filter);
+    for (const hl of els.highlights) {
+      hl.addEventListener('click', () => {
+        setFilter(hl.dataset.filter);
       });
     }
 
@@ -213,6 +221,33 @@
       state.query = '';
       els.clearSearch.hidden = true;
       setFilter('Todos');
+    });
+
+    els.closeModalBtn.addEventListener('click', closeModal);
+
+    els.modal.addEventListener('click', (e) => {
+      if (e.target === els.modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !els.modal.hidden) closeModal();
+    });
+
+    els.copyProductLinkBtn.addEventListener('click', async () => {
+      if (!state.activeProduct) return;
+      const num = String(state.activeProduct.numero).padStart(2, '0');
+      const shareUrl = `${window.location.origin}${window.location.pathname}?q=${num}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        els.copyProductLinkBtn.textContent = 'Link copiado!';
+      } catch {
+        els.copyProductLinkBtn.textContent = shareUrl;
+      }
+      setTimeout(() => {
+        if (state.activeProduct) {
+          els.copyProductLinkBtn.textContent = 'Copiar link deste achado';
+        }
+      }, 2200);
     });
   }
 
@@ -231,11 +266,14 @@
       }
 
       state.produtos = data.slice().sort((a, b) => Number(b.numero) - Number(a.numero));
+      if (els.statTotal) {
+        els.statTotal.textContent = String(state.produtos.length);
+      }
       render();
     } catch (error) {
       console.error('Falha ao carregar produtos:', error);
       els.grid.innerHTML = '';
-      els.resultsCount.textContent = 'Erro ao carregar catálogo.';
+      els.resultsCount.textContent = 'Erro ao carregar';
       els.emptyState.hidden = false;
     }
   }
